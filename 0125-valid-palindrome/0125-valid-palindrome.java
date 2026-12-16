@@ -1,18 +1,21 @@
 class Solution {
-    public boolean isPalindrome(String s) {
-        String org="";
-        String ls=s.toLowerCase();
-        for(int i=0;i<ls.length();i++){
-            char ch=ls.charAt(i);
-            if(Character.isLetterOrDigit(ch)){
-                org=org+ch;
+    public boolean isPalindrome(String is) {
+        String s=is.toLowerCase();
+        String st="";
+        for(int i=0;i<s.length();i++){
+            if(Character.isLetterOrDigit(s.charAt(i))){
+                st+=s.charAt(i);
             }
         }
-        int len=org.length();
-        String rev="";
-        for(int i=0;i<len;i++){
-            rev=rev+org.charAt(len-1-i);
+        System.out.println(st);
+        StringBuilder sb=new StringBuilder(st);
+        sb.reverse();
+        String rev=sb.toString();
+        System.out.println(rev);
+        if(rev.equals(st)){
+            return true;
+        }else{
+            return false;
         }
-        return rev.equals(org);
     }
 }
