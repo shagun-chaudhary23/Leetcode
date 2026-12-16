@@ -1,8 +1,16 @@
 class Solution {
     public boolean isPalindrome(int x) {
-        String str=Integer.toString(x);
-        String rev = new StringBuilder(str).reverse().toString();
-        if(str.equals(rev)){
+        if(x<0){
+            return false;
+        }
+        int temp=x;
+        int rev=0;
+        while(x>0){
+            int r=x%10;
+            rev=rev*10+r;
+            x=x/10;
+        }
+        if(temp==rev){
             return true;
         }else{
             return false;
